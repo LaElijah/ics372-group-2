@@ -14,11 +14,11 @@
 
 Read this aloud in your room and check every box before you commit. **14 of tonight's 20 group points.** The other 6 are in the second handout, after the break.
 
-- [ x] Step 1 has a row for each kind of thing you save, and a `Not saved tonight:` line **(2 pts)**
-- [ ] Step 2: `ShopStore` and `SerializedShopStore` are in `model`; no other class in `model` implements `Serializable` or imports from `java.io`; loading builds the shop with your constructors and your facade's methods; section 2 has one sentence on what you save and one on how loading builds the shop **(6 pts)**
-- [ ] Step 3: `ShopStoreTest` has both test methods, and step 3 has the last line of `./gradlew test` **(2 pts)**
+- [x] Step 1 has a row for each kind of thing you save, and a `Not saved tonight:` line **(2 pts)**
+- [x] Step 2: `ShopStore` and `SerializedShopStore` are in `model`; no other class in `model` implements `Serializable` or imports from `java.io`; loading builds the shop with your constructors and your facade's methods; section 2 has one sentence on what you save and one on how loading builds the shop **(6 pts)**
+- [x] Step 3: `ShopStoreTest` has both test methods, and step 3 has the last line of `./gradlew test` **(2 pts)**
 - [ ] Sections 2 to 4 of the template say how you got here, where you disagreed, and what you're not sure about **(4 pts)**
-- [ ] Committed: `docs/week-14/group-artifact.md` and everything in `src/` **(required: nothing is graded without it)**
+- [x] Committed: `docs/week-14/group-artifact.md` and everything in `src/` **(required: nothing is graded without it)**
 
 ---
 
@@ -38,12 +38,8 @@ Copy the steps below into **section 1 of your group artifact** and put each deli
 
 | Saved | The values saved for each one | Where the adapter reads them |
 |---|---|---|
-| Ingredient | name, quantity, lowInvThreshold | Inventory.getIngredients(): getName(), getQuantity(), getLowInvThreshold() |
-| MenuItem | name, price, status, ingredients | Menu.getMenuItems(): getName(), getPrice(), getStatus(), getIngredients() |
-| Order | confirmationNumber, status, dateAndTime, completedAt, note, customer, items, discountType | Queue.iterator(), Sales,getOrders(): getConfirmationNumber(), getStatus(), getDateAndTime(), getCompletedAt(), getNote(), getCustomer(), getItems(), getDiscountType()|
-| OrderItem | menuItem, quantity, milk, size, syrup, associatedPrice | Order.getItems(): getMenuItem().getName(), getQuantity(), getMilk(), getSize(), getSyrup(), getAssociatedPrice() |
-| Customer | loyaltyStatus, name, phoneNumber | Order.getCustomer(): getLoyaltyStatus(), getName(), getPhoneNumber() |
-| Employee | name, position | getName(), getPosition() |
+| Ingredient | name, quantity, lowInvThreshold | shop.getIngredients(): getName(), getQuantity(), getLowInvThreshold() |
+| MenuItem | name, price, status, ingredients | shop.getMenuItems(): getName(), getPrice(), getStatus(), getIngredients() |
 
 - **Saved** is a class in your model. You need at least a row for your menu item class and a row for your ingredient class.
 - **The values saved for each one** is every value your code needs to build that object again: whatever its constructor takes, plus anything that changes after it's built (like how much of an ingredient is left). Names, numbers, `true` or `false`, and lists of those. Never one of your model's objects: a menu item's ingredients are saved as their names.
@@ -52,11 +48,13 @@ Copy the steps below into **section 1 of your group artifact** and put each deli
 Under the table, one line in this shape, listing what your shop holds that you're not saving tonight (orders, listeners, a pricing rule, anything else), or `none`:
 
 ```
-Not saved tonight: the low stock listener, order completed listener, queueListener, Ingredient.Menu, Order.subtotal, Inventory, Menu, Queue, Sales, ShopHandler, LoyaltyDiscount, Regular Discount. 
+Not saved tonight: Orders, OrderItems, Customers, Employees, Completed Sales, Queue Contents, Low Stock Listeners, Queue Listeners, DiscountHandler Object, Ingredient to Menu relationship, Menu, Inventory, ShopHandler, Queue
 
 ```
 
 **Step 2: The store and its adapter.** In `src/main/java/edu/metrostate/oodi/brewandbyte/model/`:
+
+The file saves the names, quantities, low inventory threshold of ingredients, menu item names, prices, status, and ingredient requirements. Loading reads the saved records, creates new Ingredients and MenuItem objects using their constructors and the ShopHandler facade, reconnects menu items to ingredients by name, calls ShopSetup.configureShop to restore listeners and an empty queue
 
 **(a) The interface.** Create `ShopStore.java` with exactly this, changing `Shop` to your facade's name:
 
@@ -128,6 +126,8 @@ void theCatalogComesBackAfterASave(@TempDir Path folder) throws IOException {
 - Both tests hold the store in a variable of type `ShopStore`. No test uses anything `ShopSetup` builds, or a file outside its `@TempDir`.
 
 Run `./gradlew test`. Under step 3, paste the last line of its output in a code block. If it fails and you're out of time, paste the first error and one sentence on what it means.
+
+BUILD SUCCESSFUL in 717ms
 
 Commit and push the artifact and the code together.
 

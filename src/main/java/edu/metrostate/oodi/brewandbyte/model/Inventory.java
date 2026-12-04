@@ -9,20 +9,22 @@ import java.util.Set;
 
 
 
-public class Inventory 
-{
-  Map<String, Ingredient> inventory = new HashMap<>();
-  //Set<String> outIngredients = new HashSet(); 
-	
-	public void addIngredient(Ingredient ingredient)
-	{
-	    inventory.put(ingredient.getName(), ingredient);
-	}
-	
-	
-	public Ingredient getIngredient(String string)
-	{
-	    return inventory.get(string);
-	}
-
+public class Inventory {
+	Map<String, Ingredient> inventory = new HashMap<>();
+	  //Set<String> outIngredients = new HashSet(); 
+		
+		public void addIngredient(Ingredient ingredient)
+		{
+		    inventory.put(ingredient.getName(), ingredient);
+		}
+		
+		
+		public Ingredient getIngredient(String string)
+		{
+		    return inventory.get(string);
+		}
+		
+		public List<Ingredient> getIngredients() {
+		    return new ArrayList<>(inventory.values());
+		}
 }

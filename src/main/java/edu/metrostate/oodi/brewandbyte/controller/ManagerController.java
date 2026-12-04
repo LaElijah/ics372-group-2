@@ -10,14 +10,16 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
 public class ManagerController {
-     @FXML
+
+    @FXML
     private ListView<String> menuList;
+
     @FXML
     private TextField nameField;
-    @FXML
-    private TextField statusField;
+
     @FXML
     private TextField priceField;
+
     @FXML
     private Label messageLabel;
 
@@ -31,28 +33,44 @@ public class ManagerController {
     @FXML
     protected void onAddItem() {
         try {
-            shop.addItem(nameField.getText(), new BigDecimal(priceField.getText()),statusField.getText());
+            shop.addItem(
+                    nameField.getText(),
+                    new BigDecimal(priceField.getText()),
+                    "Available"
+            );
+
             messageLabel.setText("Item Added.");
             showMenu();
+
         } catch (IllegalArgumentException e) {
             messageLabel.setText(e.getMessage());
         }
     }
+
     @FXML
     protected void onChangePrice() {
         try {
-            shop.updateItemPrice(nameField.getText(), new BigDecimal(priceField.getText()));
+            shop.updateItemPrice(
+                    nameField.getText(),
+                    new BigDecimal(priceField.getText())
+            );
+
             messageLabel.setText("Price Changed.");
             showMenu();
+
         } catch (IllegalArgumentException e) {
             messageLabel.setText(e.getMessage());
         }
     }
+
     @FXML
     private void showMenu() {
         menuList.getItems().clear();
+
         for (MenuItem item : shop.getMenuItems()) {
-            menuList.getItems().add(item.getName() + "    $" + item.getPrice());
+            menuList.getItems().add(
+                    item.getName() + "    $" + item.getPrice()
+            );
         }
     }
 }

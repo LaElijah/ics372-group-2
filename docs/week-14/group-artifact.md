@@ -141,22 +141,22 @@ Tonight ends with an application that keeps what the manager did: close it, open
 Work down this list in order and check every box before you commit. **6 of tonight's 20 group points.**
 
 **Item 1: What the regroup showed (1 pt)**
-- [ ] Item 1 names each of rules 1 to 4 that your code broke, where, and what you changed, or says `none`
+- [X] Item 1 names each of rules 1 to 4 that your code broke, where, and what you changed, or says `none`
 
 **Item 2: Save on close, load on open (4 pts)**
-- [ ] (a) `BrewAndByteApplication` has the two fields and the constant
-- [ ] (b) `start` loads the shop when the file exists, and builds it with `ShopSetup` when it doesn't
-- [ ] (c) `BrewAndByteApplication` has a `stop` method that saves the shop
-- [ ] (d) `.gitignore` has the line `brew-and-byte.ser`
-- [ ] The test below works: an item added in the manager's window is still there after closing the application and opening it again
-- [ ] `./gradlew test` ends with `BUILD SUCCESSFUL`, and its last line is pasted under item 2
-- [ ] Item 2 names everyone in the group who has done the test below on their own computer
+- [X] (a) `BrewAndByteApplication` has the two fields and the constant
+- [X] (b) `start` loads the shop when the file exists, and builds it with `ShopSetup` when it doesn't
+- [X] (c) `BrewAndByteApplication` has a `stop` method that saves the shop
+- [X] (d) `.gitignore` has the line `brew-and-byte.ser`
+- [X] The test below works: an item added in the manager's window is still there after closing the application and opening it again
+- [X] `./gradlew test` ends with `BUILD SUCCESSFUL`, and its last line is pasted under item 2
+- [X] Item 2 names everyone in the group who has done the test below on their own computer
 
 **Item 3: What knows the file (1 pt)**
-- [ ] Item 3 lists every file the search prints, and your step 1 (c) answer from the sketch under them
+- [X] Item 3 lists every file the search prints, and your step 1 (c) answer from the sketch under them
 
 **Committed (required: nothing is graded without it)**
-- [ ] Everything new is under `### After the regroup`, committed and pushed with your code
+- [X] Everything new is under `### After the regroup`, committed and pushed with your code
 
 ---
 
@@ -177,7 +177,11 @@ Don't start a new file or delete your first version's work. Put everything new u
 
 **Item 1: What the regroup showed.** For each of rules 1 to 4 that your code broke, one bullet: where, and what you changed. If none, write `none`. Keep this short.
 
+none
+
 **Item 2: Save on close, load on open.** Four edits, in order. Use your own name wherever this says `Shop` (your facade). Everything here is in `src/main/java/edu/metrostate/oodi/brewandbyte/BrewAndByteApplication.java` except (d).
+
+BUILD SUCCESSFUL in 617ms
 
 **(a) Two fields and a constant.** At the top of the class, above `start`, add these lines:
 
@@ -236,6 +240,8 @@ Run `./gradlew test`. Under item 2, paste its last line in a code block.
 
 **Last: everyone runs it.** Commit and push. Then everyone in the group runs `git pull` and does the test on their own computer. Each computer gets its own `brew-and-byte.ser`, so the first run on each one opens with `ShopSetup`'s menu. The driver lists the names of everyone whose item came back under item 2, then commits and pushes once more. Anyone whose didn't puts the first line of their error in section 4 of the template.
 
+Thomas Yang
+
 **Item 3: What knows the file.** On a Mac or Linux, run this from your project folder:
 
 ```
@@ -244,7 +250,10 @@ grep -rln --include=*.java -E "Serializable|import java\.io" src/main/java/edu/m
 
 On Windows, use **Edit > Find > Find in Files** with the regular expression option on, the text `Serializable|import java\.io`, and **Directory** set to your `model` folder.
 
-List every file it finds, one per line. Under them, copy your step 1 (c) answer from your own sketch, in this shape: `The case: N of 5`.
+List every file it finds, one per line. Under them, copy your step 1 (c) answer from your own sketch, in this shape: `The case: 4 of 5`.
+
+ShopStore.java
+SerializedShopStore.java
 
 ---
 

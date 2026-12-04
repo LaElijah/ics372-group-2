@@ -6,17 +6,29 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Files;
 
 import edu.metrostate.oodi.brewandbyte.controller.BrewAndByteController;
 import edu.metrostate.oodi.brewandbyte.controller.ManagerController;
-import edu.metrostate.oodi.brewandbyte.model.Menu;
 import edu.metrostate.oodi.brewandbyte.model.ShopHandler;
 import edu.metrostate.oodi.brewandbyte.model.ShopSetup;
+import edu.metrostate.oodi.brewandbyte.model.ShopStore;
+import edu.metrostate.oodi.brewandbyte.model.SerializedShopStore;
 
 public class BrewAndByteApplication extends Application {
+
+    private static final Path SAVE_FILE = Path.of("brew-and-byte.ser");
+    private final ShopStore store = new SerializedShopStore(SAVE_FILE);
+    private ShopHandler shop;
+
     @Override
     public void start(Stage stage) throws IOException {
-        ShopHandler shop = ShopSetup.buildShop();
+        if (Files.exists(SAVE_FILE)) {
+            shop = store.load();
+        } else {
+             shop = ShopSetup.buildShop();
+        }
 
         FXMLLoader counterLoader = new FXMLLoader(BrewAndByteApplication.class.getResource("brew-and-byte.fxml"));
         Scene counterScene = new Scene(counterLoader.load(), 480, 640);
@@ -34,5 +46,12 @@ public class BrewAndByteApplication extends Application {
         managerStage.setTitle("Brew & Byte: Manager");
         managerStage.setScene(managerScene);
         managerStage.show();
+    }
+
+    @Override
+    public void stop() throws IOException {
+        if (shop != null) {
+            store.save(shop);
+        }
     }
 }

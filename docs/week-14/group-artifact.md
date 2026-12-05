@@ -240,7 +240,7 @@ Run `./gradlew test`. Under item 2, paste its last line in a code block.
 
 **Last: everyone runs it.** Commit and push. Then everyone in the group runs `git pull` and does the test on their own computer. Each computer gets its own `brew-and-byte.ser`, so the first run on each one opens with `ShopSetup`'s menu. The driver lists the names of everyone whose item came back under item 2, then commits and pushes once more. Anyone whose didn't puts the first line of their error in section 4 of the template.
 
-Thomas Yang
+Thomas Yang, Abenezer Aregay,
 
 **Item 3: What knows the file.** On a Mac or Linux, run this from your project folder:
 
@@ -278,26 +278,18 @@ Find the first line of the error, then find it here.
 **Stuck for ten minutes on the same error?** Paste its first line in the main room's chat with your group number.
 
 
-## 2. How We Got Here
+2. How We Got Here 
 
-*What did the problem require? What did you look at first? Walk through the reasoning that led to what you produced, not just what you decided but why. This section carries more weight than any other, because the deciding is the part being graded.*
+We looked at what we wanted to save first. It took a while to decide what we needed to save now and what we can decide to save possibly later. The three we decided on were the Ingredients, Menu Item and Shop. A majority of the time and work went to setting up the serialize shop and making sure our methods connect properly. We added proper getters for Shop Handler so that the save function can have access to necessary data. We made changes to menu, inventory and ingredients objects to make methods or tweak methods so that they function with the serialized shop. 
 
-[Your response here]
+ 
 
----
+3. Where We Disagreed 
 
-## 3. Where We Disagreed
+We had no major disagreements.  We simply focused on the most important items to save and worked on that today. We should decide what other objects need to be saved.  Because our choices are key objects, the only change we could make was adding more things to save.  
 
-*Did any group members have a different approach? Name the disagreement, give both positions, and say how you resolved it or that you are deliberately leaving it open. If everyone agreed immediately, say so, but think carefully first: name the decision that could most plausibly have gone the other way and say why it did not.*
+ 
 
-[Your response here]
+4. What We're Not Sure About 
 
----
-
-## 4. What We're Not Sure About
-
-*What might be wrong about this? What could break later? What are you choosing to leave unresolved for now, and why is it safe to defer?*
-
-[Your response here]
-
-
+While we have the key objects for now, it is certain that if we had a couple more weeks, what we save would heavily change. For example, what would we need to save to make sure the store knows the sales and orders of previous days? Customers and employees could be saved since loyalty, and workers are something shops remember. Choices like that. 

@@ -126,5 +126,23 @@ public class PlaceOrderTest {
 
         queue.displayNextOrder();
     }
+    
+    @Test
+    void notifiesManagerWhenIngredientBecomesLow() {
+        Menu menu = new Menu(List.of());
+        Ingredient milk = new Ingredient("Milk", 12, 10, menu);
+
+        List<String> warnings = new java.util.ArrayList<>();
+
+        milk.addLowStockListener(ingredient ->
+            warnings.add(ingredient.getName() + " is low")
+        );
+
+        milk.useQuantity(3);
+
+        assertEquals(9, milk.getQuantity());
+        assertEquals(1, warnings.size());
+        assertEquals("Milk is low", warnings.get(0));
+    }
 }
 

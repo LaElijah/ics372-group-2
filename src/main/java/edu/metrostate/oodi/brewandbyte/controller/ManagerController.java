@@ -1,3 +1,4 @@
+
 package edu.metrostate.oodi.brewandbyte.controller;
 
 import java.math.BigDecimal;
@@ -19,6 +20,12 @@ public class ManagerController {
 
     @FXML
     private TextField priceField;
+
+    @FXML
+    private TextField ingredientNameField;
+
+    @FXML
+    private TextField restockAmountField;
 
     @FXML
     private Label messageLabel;
@@ -64,12 +71,38 @@ public class ManagerController {
     }
 
     @FXML
+    protected void onRestockIngredient() {
+        try {
+            shop.restockIngredient(
+                    ingredientNameField.getText(),
+                    Integer.parseInt(restockAmountField.getText())
+            );
+
+            messageLabel.setText("Ingredient restocked.");
+            showMenu();
+
+        } catch (IllegalArgumentException e) {
+            messageLabel.setText(e.getMessage());
+        }
+    }
+
+    @FXML
     private void showMenu() {
         menuList.getItems().clear();
+
+        menuList.getItems().add("--- MENU ---");
 
         for (MenuItem item : shop.getMenuItems()) {
             menuList.getItems().add(
                     item.getName() + "    $" + item.getPrice()
+            );
+        }
+
+        menuList.getItems().add("--- INGREDIENT STOCK ---");
+
+        for (var ingredient : shop.getIngredients()) {
+            menuList.getItems().add(
+                    ingredient.getName() + "    Quantity: " + ingredient.getQuantity()
             );
         }
     }

@@ -81,4 +81,14 @@ public class ShopHandler {
 
         return ingredient.markOut();
     }
+    
+    public void restockIngredient(String ingredientName, int amount) {
+        Ingredient ingredient = inventory.getIngredient(ingredientName);
+
+        if (ingredient == null) {
+            throw new IllegalArgumentException("Ingredient does not exist.");
+        }
+
+        ingredient.restock(amount);
+    }
 }

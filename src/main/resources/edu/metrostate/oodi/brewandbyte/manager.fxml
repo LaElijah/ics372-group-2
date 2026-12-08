@@ -27,5 +27,13 @@
     <Button text="Change price" onAction="#onChangePrice"/>
   </HBox>
 
+  <Label text="Ingredient name"/>
+  <TextField fx:id="ingredientNameField"/>
+
+  <Label text="Restock amount"/>
+  <TextField fx:id="restockAmountField"/>
+
+  <Button text="Restock ingredient" onAction="#onRestockIngredient"/>
+
   <Label fx:id="messageLabel"/>
 </VBox>

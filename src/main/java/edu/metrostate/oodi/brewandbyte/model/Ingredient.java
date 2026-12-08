@@ -71,5 +71,13 @@ public class Ingredient {
     public boolean isLow() {
         return quantity < lowInvThreshold;
     }
+    
+    public void restock(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Restock amount must be greater than zero.");
+        }
+
+        quantity += amount;
+    }
    
 }

@@ -1,7 +1,7 @@
 # Architecture — 2
 ### ICS372 | Fall 2026
 **Members:** Thomas Yang, Abenezer Aregay, Elijah Allotey, Houreratou Bande
-**Last updated:** [Date] — [what changed]
+**Last updated:** 12/10/26 — Section 1
 
 ---
 
@@ -19,7 +19,13 @@
 
 ```
 edu.metrostate.oodi.brewandbyte/
-    [package]/          [what belongs here]
+    Model/          Customer.java, DiscountHandler.java, Employee.java, Ingredient.java, Inventory.java, LowStockListener.java, LoyaltyDiscount.java, Menu.java, MenuItem.java, Order.java, OrderCompletedListener.java,  OrderItem.java,  Queue.java, QueueListener.java, RegularDiscount.java, Sales.java, SerializedShopStore.java, ShopHandler.java, ShopSetup.java, ShopStore.java
+``````
+edu.metrostate.oodi.brewandbyte/
+    View/          BaristaScreen.java, ManagerWarnings.java, PickupBoard.java
+``````
+edu.metrostate.oodi.brewandbyte/
+    Controller/          BrewAndByteController.java, ManagerController.java
 ```
 
 *Renaming packages mid-project breaks imports across the whole codebase. Changes to this section are a group decision and land in one coordinated commit.*

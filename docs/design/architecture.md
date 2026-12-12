@@ -1,7 +1,7 @@
 # Architecture — 2
 ### ICS372 | Fall 2026
 **Members:** Thomas Yang, Abenezer Aregay, Elijah Allotey, Houreratou Bande
-**Last updated:** 12/10/26 — Section 1 edits, 2 and 3 added
+**Last updated:** 12/11/26 — Section 4 and 5
 
 ---
 
@@ -84,6 +84,7 @@ edu.metrostate.oodi/
 
 | What | Who needs it | How they get to it | Why this way |
 |---|---|---|---|
+| ShopHandler | ManagerController | start in BrewAndByteApplication | Its what was chosen to have both controllers set up |
 
 ---
 
@@ -91,12 +92,25 @@ edu.metrostate.oodi/
 
 *Decisions that constrain the whole application. Repeat this block.*
 
-### [The decision]
+### Fascade
 
-**What we did:** [one or two sentences]
+**What we did:** We choose to make ShopHandler our Fascade with menu, inventory and queue
 
-**What we chose against:** [the alternative, stated fairly]
+**What we chose against:** A fascade of more classes such as Order, Employee, Customer, OrderItem, Ingredien
 
-**Why:** [what drove it]
+**Why:** With the three we have and passing whats needed through paramaters our fascade is simplier and does the job
 
-**What it costs:** [every architectural decision costs something — name it]
+**What it costs:** Some methods hold more logic than simply calling what you need with parameters
+
+
+### Adapter
+
+**What we did:** Our serialized shop consists of a saved list of ingredients and menu items
+
+**What we chose against:** adding saved order, orderitem, customer and employee
+
+**Why:** While other more developed systems would likely take orders, customers and employees to remember we pushed that back because it was uneeded for the current expected outcome of the course
+**What it costs:** It makes setup take more lines since it has to set up everything each time instead of load it
+
+
+

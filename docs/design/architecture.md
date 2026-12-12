@@ -1,66 +1,80 @@
 # Architecture — 2
 ### ICS372 | Fall 2026
 **Members:** Thomas Yang, Abenezer Aregay, Elijah Allotey, Houreratou Bande
-**Last updated:** 12/10/26 — Section 1
-
----
-
-*This file lives at `docs/design/architecture.md` and begins in the Week 11 reconciliation, when the code has a `model` package, a `view` package, and a rule between them. It is a **living document**.*
-
-*It holds the decisions that are true of the whole application rather than of any one class: where code lives, what is allowed to know about what, and how data gets in and out.*
-
-*Delete every italic instruction and every bracketed placeholder before you commit.*
+**Last updated:** 12/10/26 — Section 1 edits, 2 and 3 added
 
 ---
 
 ## 1 · Package Structure
 
-*Where things live and what belongs in each package. One line per package.*
-
+brewandbyte
 ```
 edu.metrostate.oodi.brewandbyte/
     Model/          Customer.java, DiscountHandler.java, Employee.java, Ingredient.java, Inventory.java, LowStockListener.java, LoyaltyDiscount.java, Menu.java, MenuItem.java, Order.java, OrderCompletedListener.java,  OrderItem.java,  Queue.java, QueueListener.java, RegularDiscount.java, Sales.java, SerializedShopStore.java, ShopHandler.java, ShopSetup.java, ShopStore.java
-``````
+
+
+
 edu.metrostate.oodi.brewandbyte/
     View/          BaristaScreen.java, ManagerWarnings.java, PickupBoard.java
-``````
+
+
+
 edu.metrostate.oodi.brewandbyte/
     Controller/          BrewAndByteController.java, ManagerController.java
+
+edu.metrostate.oodi/
+    brewandbyte/        Launcher.java, BrewAndByteApplication.java
+
+    import javafx.application.Application;
+
+
+
 ```
 
-*Renaming packages mid-project breaks imports across the whole codebase. Changes to this section are a group decision and land in one coordinated commit.*
+
 
 ---
 
 ## 2 · Layering Rules
 
-*What each layer is allowed to know about. These are rules you are choosing to hold yourselves to, and you will audit against them later in the term — so state them in a form that can actually be checked.*
-
 | Layer | May know about | May not know about |
 |---|---|---|
-| Model | | |
-| View | | |
-| Controller | | |
+| Model | Coffee shop data, rules and listeners| Views/ Anything outside Model |
+| View | What its given to show from model|  Anything more than given |
+| Controller | MenuItems and ShopHandler(Fascade) as well as the buttons its given | Rules of classes|
 
 **Rules we are holding ourselves to:**
 
-- [e.g. "No class in the model package imports anything from the view package."]
+- No class in the model package except ShopSetup imports anything from the view or controller package.
+- Every Class besides Application and Launcher sit in MVC 
+- Every class in controller imports nothing from model except ShopHandler and the classes ShopHandler hands back.
+- No class outside model has an if or a calculation that keeps a rule about the business.
+- No class in model but SerializedShopStore implements Serializable or imports from java.io, except ShopStore's import of IOException.
+- Loading builds the shop with the model's constructors and ShopHandlers's methods, so every rule runs.
+
+
 
 ---
 
+
 ## 3 · Persistence
 
-**Format:** [what the file looks like, with a short example]
+**Format:** Saved shop that holds the list of saved ingredients and menu items
 
 ```json
-{ }
+{ 
+"SavedShop":{
+    "SavedIngredients":[    ],
+    "SavedMenuItems":[     ]
+  }
+}
 ```
 
-**What gets saved:** [which state persists, and which is rebuilt at startup]
+**What gets saved:** Ingredients and menu items, Views, listeners and queue get rebuilt
 
-**When:** [on exit, on change, both]
+**When:** On exit 
 
-**Who owns it:** [which class reads and writes, and how the rest of the application reaches it]
+**Who owns it:** SerializedShopStore reads and writes, but is reached by the BrewandByteApplication 
 
 ---
 

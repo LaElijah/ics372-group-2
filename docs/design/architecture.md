@@ -7,7 +7,7 @@
 
 ## 1 · Package Structure
 
-brewandbyte
+
 ```
 edu.metrostate.oodi.brewandbyte/
     Model/          Customer.java, DiscountHandler.java, Employee.java, Ingredient.java, Inventory.java, LowStockListener.java, LoyaltyDiscount.java, Menu.java, MenuItem.java, Order.java, OrderCompletedListener.java,  OrderItem.java,  Queue.java, QueueListener.java, RegularDiscount.java, Sales.java, SerializedShopStore.java, ShopHandler.java, ShopSetup.java, ShopStore.java
@@ -90,7 +90,6 @@ edu.metrostate.oodi/
 
 ## 5 · Architectural Decisions
 
-*Decisions that constrain the whole application. Repeat this block.*
 
 ### Fascade
 

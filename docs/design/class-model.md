@@ -7,11 +7,6 @@
 
 ## 1 · The Diagram
 
-private final String name;
-    private int quantity;
-    private final int lowInvThreshold;
-    private final Menu menu;
-    private final List<LowStockListener> listeners = new ArrayList<>();
 
 ```mermaid
 classDiagram
@@ -219,9 +214,6 @@ classDiagram
 
 
     Iterable~Order~ <|.. Queue
-    OrderCompletedListener <|.. Queue
-    QueueListener <|.. Queue
-    LowStockListener <|.. Ingredient
     QueueListener <|.. BaristaScreen
     LowStockListener <|.. ManagerWarnings
     OrderCompletedListener <|.. PickupBoard
@@ -234,7 +226,7 @@ classDiagram
     Customer "1" --> "0..*" Order : places
     Order "1" *-- "1..*" OrderItem : contains
     OrderItem "0..*" --> "1" MenuItem : represents
-    MenuItem "0..*" --> "0..*" Ingredients : uses
+    MenuItem "0..*" --> "0..*" Ingredient : uses
     Employee "1" --> "0..*" Order : prepares
     Queue "1" o-- "0..*" Order : tracks pending orders
     Ingredients ..> MenuItem : checks affected items
@@ -251,6 +243,10 @@ classDiagram
     ShopSetup "1" --> "1" Inventory : creates
     ShopSetup "1" --> "0..*" Ingredients : creates
     ShopSetup "1" --> "0..*" ShopHandler : creates
+
+    SerializedShopStore "1" --> "0..*" Ingredient
+    SerializedShopStore "1" --> "0..*" MenuItem
+    SerializedShopStore "1" --> "1" ShopHandler
 ```
 ---
 

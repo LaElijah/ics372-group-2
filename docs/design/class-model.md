@@ -1,125 +1,234 @@
 # Class Model — Group 2
 ### ICS372 | Fall 2026
 **Members:** Thomas Yang, Abenezer Aregay, Elijah Allotey, Houreratou Bande
-**Last updated:** 10/9/2026 — Diagram
+**Last updated:** 12/12/2026 — Diagram 
 
 ---
 
 ## 1 · The Diagram
 
+private final String name;
+    private int quantity;
+    private final int lowInvThreshold;
+    private final Menu menu;
+    private final List<LowStockListener> listeners = new ArrayList<>();
+
 ```mermaid
 classDiagram
-	class Ingredients {
-        +Ingredients(name: String, quantity: int,  lowInvThreshold: int, menu: Menu)
-	    +name: String;
-	    +quantity: int;
-		+menu: Menu;
-	    -lowInvThreshold: int; 
-	    +addQuantity(quantity: int): boolean;
-        +useQuantity(quantity: int): boolean;
-        +markOut(): List~MenuItem~;
-		+getName(): String;
-		+getQuantity() int;
-		+isLow() boolean;
-		+isAvailable(): boolean
+	class Ingredient {
+	    -String name
+	    -int quantity
+		-Menu menu
+	    -int lowInvThreshold
+        +Ingredient(name: String, quantity: int,  lowInvThreshold: int, menu: Menu)
+        +addLowStockListener(listener: LowStockListener) void
+        +markOut(): List~MenuItem~
+	    +hasQuantity(quantity: int) boolean
+        +useQuantity(quantity: int) boolean
+		+getName() String
+		+getQuantity() int
+        +getLowInvThreshold() int
+		+isLow() boolean
+		+restock(amount: int) void
 	}
 	
 	class Employee {
-        +Employee(name: String, position: String, sales: Sales)
-	    +name: String; 
-	    +position: String;
-		+createOrder(items: OrderItem[]): Order;
-	    +viewOrder(order: Order): void; 
-	    +completeOrder(order: Order): void;
+        -String name
+	    -String position
+        -Sales sales
+        -Queue queue
+        +Employee(name: String, position: String, sales: Sales, queue: Queue)
+	    +completeOrder(order: Order) void
 	}
+    class DiscountHandler{
+        <<interface>>
+        getDiscount(subtotal: BigDecimal)
+    }
 	
 	class Customer {
+            -boolean loyaltyStatus
+			-String name
+			-String phoneNumber
             +CustomerCustomer(loyaltyStatus: String,  name: String, phoneNumber: String)
-            +loyaltyStatus: boolean
-			+name: String
-			+phoneNumber: String
-			+checkLoyalty(): boolean
+			+checkLoyalty() boolean
         }
 
-        class Order {
-            +Order(customer: Customer, items:List<OrderItem> , confirmationNumber:String,  status: String,dateAndTime: LocalDateTime,total: BigDecimal, note: String)
-			+customer: Customer
-			+items: List<OrderItem>
-            +confirmationNumber: String
-            +status: String
-            +dateAndTime: LocalDateTime
-            +total: BigDecimal
-            +note: String
-			+getItems(): List<OrderItem>
-			+getNote(): String
-			+getConfirmationNumber(): String
-			+getStatus(): String
-			+getDateAndTime(): LocalDateTime
-			+getTotal(): BigDecimal
-			+markCompleted(): void
-			+getCompletedAt(): LocalDateTime
-			+consumeIngredients(): Boolean
-            +addItem(item: OrderItem): void
-            +removeItem(item: OrderItem) : void
-            +calculateTotal() : BigDecimal
-            +findCompletedToday(): List~Order~
+    class Order {
+        -Customer customer
+        -List~OrderItem~ items
+        -String confirmationNumber
+        -String status
+        -LocalDateTime dateAndTime
+        -LocalDateTime completedAt
+        -BigDecimal subtotal
+        -String note
+        -DiscountHandler discountHandler
+        +Order(customer: Customer, items:List~OrderItem~ , confirmationNumber: String,  status: String,dateAndTime: LocalDateTime,subtotal: BigDecimal, note: String, discountHandler: DiscountHandler)
+		+getItems() List~OrderItem~
+		+getNote() String
+		+getConfirmationNumber() String
+		+getStatus() String
+		+getDateAndTime() LocalDateTime
+		+getTotal() BigDecimal
+        +markCompleted() void
+        +getCompletedAt() LocalDateTime
+		+consumeIngredients() Boolean
+        +calculateSubtotal()  BigDecimal
+        +calculateTotal()  BigDecimal
         }
             
         class OrderItem {
-            +OrderItem(menuItem: MenuItem, quantity: int,  milk: String, size: String, syrup: String,  associatedPrice: BigDecimal)
-            +quantity: int
-            +milk: String
-            +size: String
-            +syrup: String
-            +associatedPrice: BigDecimal
-			+consumeIngredients(): Boolean
-			+canConsumeIngredients(): Boolean
-            +calculateSubTotal(): BigDecimal
-            +getCost(): BigDecimal
-            +getQuantity(): int
-			+getMenuItem(): MenuItem
-			+getMilk(): Ingredients
-			+getSize(): String
-			+getSyrup(): Ingredients
+            -MenuItem menuItem
+            -int quantity
+            -Ingredient milk
+            -String size
+            -Ingredient syrup 
+            -BigDecimal associatedPrice
+            +OrderItem(menuItem: MenuItem, quantity: int,  milk: Ingredient, size: String, syrup: Ingredient,  associatedPrice: BigDecimal)
+			+consumeIngredients() Boolean
+			+canConsumeIngredients() Boolean
+            +getCost() BigDecimal
+            +getQuantity() int
+			+getMenuItem() MenuItem
+			+getMilk() Ingredient
+			+getSize() String
+			+getSyrup() Ingredient
+            +getAssociatedPrice() BigDecimal
         }
 
-        class MenuItem {
+        class MenuItem {            
+            -String name
+            -BigDecimal price
+            -String status
+			-Map~Ingredient, Integer~ ingredients
             +Menuitem(name: String, price: BigDecimal,  status: String)
-            +name: String; 
-            +price: BigDecimal;
-            +status: String;
-			+ingredients:  Map<Ingredients, Integer>
-			+getName(): String
-			+getIngredients(): Map<Ingredients, Integer>
-            +updatePrice(newPrice: BigDecimal): boolean;
-            +updateName(newName: String): boolean; 
-            +setAvailable(available: boolean): void
-            +isAvailable(): boolean
-            +getChoices(): List <String>
-            +markUnavailableIfUses(ingredient: Ingredients): boolean
+			+getName() String
+            +getPrice() BigDecimal 
+            +getStatus() String
+            +checkAvaliabllility() void
+			+getIngredients() Map~Ingredient, Integer~
+            +updatePrice(newPrice: BigDecimal) void
+            +updateName(newName: String) void 
+            +isAvailable() boolean
+            +markUnavailableIfUses(ingredient: Ingredient) boolean
+            +addIngredient(ingredient: Ingredient,amount: int) void
         } 
 
-    class Queue {
-        -pendingOrders: List~Order~
-		+Queue()
-		+iterator(): Iterator<Order> 
-        +addOrder(order: Order): void
-		+completeOrder(sale: Sales): void
-		+displayNextOrder(): void
-        +removeOrder(order: Order): void
-        +getNextOrder(): Order
+    class Sales {
+        -List~Order~ orders
+        +addCompletedOrder(order: Order): void
+		+viewDaysSales(menu: Menu) int
     }
 
-    class Sales {
-		-orders: List<Order>
-		+addCompletedOrder(order: Order)
-		+viewDaysSales(menu: Menu): void
- 		+countItemsSoldToday(): Map~MenuItem, Integer~
+    class Queue {
+		-List~Order~ pendingOrders
+		-List~OrderCompletedListner~ listners
+		-List~QueueListner~ queueListners
+        +Queue()
+        +addOrderCompletedListner(listner: OrderCompletedListner) void
+        +addQueueListner(listner: QueueListner)
+        +iterator() Iterator~Order~
+		+addOrder(order: Order)
+        +completeOrder(sales Sale) void
+        +displayNextOrder() void
+    }
+
+    class Inventory{
+        +addIngredient(ingredient: Ingredient) void
+        +getIngredient(string: String) Ingredient
+        +getIngredients() List~Ingredient~ 
+    }
+    class LowStockListener {
+	    <<interface>>
+        +onLowStock(ingredient: Ingredient) void
+    }
+    class LoyaltyDiscount{
+        +getDiscount(subtotal: BigDecimal) BigDecimal 
+    }
+    class Menu{
+        -List~MenuItem~ menuItems
+        +Menu(menuItems: List~MenuItem~)
+        +getMenuItems() List~MenuItem~ 
+        +addItem(name: String, price: BigDecimal, status: String) void
+        +changeItemPrice(name: String ,price: BigDecimal ) void
+        +getMenuItem(name: String) MenuItem
+        +getAvailableMenuItems() List~MenuItem~
+    }
+    class  OrderCompletedListener {
+        <<interface>>
+	    +onOrderCompleted(order: Order) void
+    }
+    class QueueListener {
+        <<interface>>
+        +onOrderPlaced(queue: Queue) void
+        +onOrderCompleted(queue: Queue) void
+    }
+    class RegularDiscount{
+        +getDiscount(subtotal: BigDecimal) BigDecimal
+    }
+    class SerializedShopStore{
+        -Path file
+        +SerializedShopStore(file: Path)
+        +save(shop: ShopHandler)
+        +load() ShopHandler
+    }
+    class ShopHandler{
+        -Menu menu
+        -Inventory inventory
+        -Queue queue
+        +ShopHandler(menu: Menu)
+        +addItem(name: String, price: BigDecimal, status: String) void
+        +updateItemPrice(name: String ,price: BigDecimal ) void
+        +getMenuItems() List~MenuItem~
+        +getAvailableMenuItems() List~MenuItem~
+        +addIngredient(ingredient: Ingredient) void
+        +getIngredient(string: String) Ingredient
+        +getQueue() Queue
+        +getMenu() Menu
+        +addIngredientToItem(itemName: String,ingredientName: String, amount: int) void
+        +markIngredientOut(ingredientName : String) void
+        +restockIngredient(ingredientName: String , amount: int) void
     }
 
     class ShopSetup{
+        +buildMenu(): Menu
+        +configureShop(ShopHandler shop): void
+        +buildShop(): ShopHandler
+        +configureQueue(ShopHandler shop): void
         
     }
+
+    class ShopStore{
+        <<interface>>
+        +save(shop: ShopHandler) void
+        +load() Shophandler
+    }
+
+    class BaristaScreen{
+        +onOrderPlaced(queue: Queue) void
+        +onOrderCompleted(queue: Queue) void
+        -displayQueue(queue: Queue) void
+    }
+    class ManagerWarnings{
+        +onLowStock(ingredient: Ingredient)
+    }
+    class PickupBoard{
+        +onOrderCompleted(queue: Queue) void        
+    }
+
+
+
+    Iterable~Order~ <|.. Queue
+    OrderCompletedListener <|.. Queue
+    QueueListener <|.. Queue
+    LowStockListener <|.. Ingredient
+    QueueListener <|.. BaristaScreen
+    LowStockListener <|.. ManagerWarnings
+    OrderCompletedListener <|.. PickupBoard
+    ShopStore <|..  SerializedShopStore
+    DiscountHandler <|..  LoyaltyDiscount
+    DiscountHandler <|..  RegularDiscount
+    
 
 
     Customer "1" --> "0..*" Order : places
@@ -132,6 +241,16 @@ classDiagram
     Sales ..> Order : reads completed orders
     Sales ..> OrderItem : counts quantities
     Sales ..> MenuItem : identifies menu items
+
+    ShopSetup "1" --> "0..*" Customer : creates
+    ShopSetup "1" --> "0..*" MenuItem : creates
+    ShopSetup "1" --> "0..*" Order : creates
+    ShopSetup "1" --> "0..*" OrderItem : creates
+    ShopSetup "1" --> "1" Queue : creates
+    ShopSetup "1" --> "1" Sales : creates
+    ShopSetup "1" --> "1" Inventory : creates
+    ShopSetup "1" --> "0..*" Ingredients : creates
+    ShopSetup "1" --> "0..*" ShopHandler : creates
 ```
 ---
 
@@ -209,7 +328,28 @@ classDiagram
 
 **Methods:** viewOrder(order: Order): void - allows the employee to view an order's details | completeOrder(order: Order): void - marks an order as completed
 
-### ShopSetup (TBD)
+### ShopSetup
+**Responsibility:** Responsible for creating the inital shop objects
+
+**Traces to:** technical - no object of own yet used to create
+
+**Kind:** Concrete class - has to be used directly 
+
+**Fields:** none
+
+**Methods:** buildMenu(): Menu - create menu |configureShop(ShopHandler shop): void - add lowstock listner to ingredients | buildShop(): ShopHandler - create inital fascade| configureQueue(ShopHandler shop): void - give queue listners
+
+### Sales
+
+**Responsibility:** Responsible for holding completed orders and totaling day sales
+
+**Traces to:** Sales
+
+**Kind:** Concrete class -  Sales object preforms tasks
+
+**Fields:** orders: List<Order> 
+
+**Methods:** addCompletedOrder(order: Order): void | viewDaysSales(menu: Menu) int
 
 ---
 

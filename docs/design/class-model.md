@@ -229,10 +229,8 @@ classDiagram
     MenuItem "0..*" --> "0..*" Ingredient : uses
     Employee "1" --> "0..*" Order : prepares
     Queue "1" o-- "0..*" Order : tracks pending orders
-    Ingredients ..> MenuItem : checks affected items
+    Ingredient ..> MenuItem : checks affected items
     Sales ..> Order : reads completed orders
-    Sales ..> OrderItem : counts quantities
-    Sales ..> MenuItem : identifies menu items
 
     ShopSetup "1" --> "0..*" Customer : creates
     ShopSetup "1" --> "0..*" MenuItem : creates
@@ -244,9 +242,14 @@ classDiagram
     ShopSetup "1" --> "0..*" Ingredients : creates
     ShopSetup "1" --> "0..*" ShopHandler : creates
 
-    SerializedShopStore "1" --> "0..*" Ingredient
-    SerializedShopStore "1" --> "0..*" MenuItem
-    SerializedShopStore "1" --> "1" ShopHandler
+    SerializedShopStore "1" --> "0..*" Ingredient : loads
+    SerializedShopStore "1" --> "0..*" MenuItem :loads
+    SerializedShopStore "1" --> "1" ShopHandler : creates
+
+    ShopHandler "1" --> "1" Menu :contains
+    ShopHandler "1" --> "1" Inventory : holds
+    ShopHandler "1" --> "1" Queue : holds
+
 ```
 ---
 

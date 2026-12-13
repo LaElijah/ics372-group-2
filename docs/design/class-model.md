@@ -239,7 +239,7 @@ classDiagram
     ShopSetup "1" --> "1" Queue : creates
     ShopSetup "1" --> "1" Sales : creates
     ShopSetup "1" --> "1" Inventory : creates
-    ShopSetup "1" --> "0..*" Ingredients : creates
+    ShopSetup "1" --> "0..*" Ingredient : creates
     ShopSetup "1" --> "0..*" ShopHandler : creates
 
     SerializedShopStore "1" --> "0..*" Ingredient : loads
